@@ -1,4 +1,4 @@
-export const PACKAGES = ["core", "ui", "form", "hooks", "utils"] as const;
+export const PACKAGES = ["core", "ui", "form", "hooks", "utils", "dates"] as const;
 export type PackageId = (typeof PACKAGES)[number];
 
 export const MANAGERS = ["pnpm", "yarn", "npm"] as const;
@@ -17,6 +17,7 @@ export const PEERS: Readonly<Record<PackageId, readonly PackageId[]>> = {
   form: ["core", "ui", "utils"],
   hooks: [],
   utils: [],
+  dates: ["core", "utils"],
 };
 
 // Peers outside the @hackert-ui scope; Yarn and npm do not install them for you.
@@ -26,6 +27,7 @@ const EXTERNAL_PEERS: Readonly<Record<PackageId, readonly string[]>> = {
   form: ["@tanstack/react-form"],
   hooks: [],
   utils: [],
+  dates: [],
 };
 
 export function resolvePackages(selected: readonly PackageId[]): PackageId[] {

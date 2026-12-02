@@ -74,7 +74,7 @@ import { Button, Card, Loader, Modal, Notifications } from "@hackert-ui/ui";
 import { FormField, useAppForm } from "@hackert-ui/form";
 import { useDebouncedValue, useDisclosure } from "@hackert-ui/hooks";
 import { cn } from "@hackert-ui/utils";
-import { DateInput } from "@hackert-ui/dates";
+import { DateInput, DatePicker, DatePickerInput, DateTimePicker, DateTimeFormats } from "@hackert-ui/dates";
 
 assert.deepEqual(Object.keys(await import("@hackert-ui/core")).sort(), [
   "AppProvider",
@@ -105,7 +105,18 @@ assert.ok(
 assert.ok(markup.includes("--hui-fg:light-dark(#ffffff, #0a0a0a)"), markup);
 
 assert.equal(cn("px-2", "px-4"), "px-4");
-assert.equal(renderToStaticMarkup(h(DateInput)), "<div>DateInput</div>");
+assert.equal(DateInput, DatePickerInput);
+assert.deepEqual(Object.keys(await import("@hackert-ui/dates")).sort(), ["DateInput", "DatePicker", "DatePickerInput", "DateTimeFormats", "DateTimePicker"]);
+const calendarMarkup = renderToStaticMarkup(h(AppProvider, { theme: { colors: { primary: "#123456" } } }, h(DatePicker, { type: "range", defaultValue: ["2024-02-16", "2024-02-20"], markers: [{ date: "2024-02-16", label: "Release" }] })));
+assert.match(calendarMarkup, /role="grid"/, calendarMarkup);
+assert.match(calendarMarkup, /Friday, February 16, 2024, Release/, calendarMarkup);
+assert.match(calendarMarkup, /data-in-range=""/, calendarMarkup);
+assert.ok(calendarMarkup.includes("--hui-date-primary:#123456"), calendarMarkup);
+const dateMarkup = renderToStaticMarkup(h(DatePickerInput, { label: "Date", name: "date", defaultValue: "2024-02-16", valueFormat: DateTimeFormats.DayMonthYear }));
+assert.match(dateMarkup, /value="16 Feb 2024"/, dateMarkup);
+assert.match(dateMarkup, /type="hidden" name="date" value="2024-02-16"/, dateMarkup);
+const timeMarkup = renderToStaticMarkup(h(DateTimePicker, { label: "Time", defaultValue: "2024-03-10T02:30" }));
+assert.match(timeMarkup, /value="Mar 10, 2024 at 2:30 AM"/, timeMarkup);
 
 function FormFieldProbe() {
   const form = useAppForm({ defaultValues: { email: "", password: "" } });
@@ -166,6 +177,21 @@ console.log("smoke ok for react@${version}");
       "ui must not bundle core's ThemeContext",
     );
 
+    const datesBundle = await readFile(
+      join(fixtureDirectory, "node_modules/@hackert-ui/dates/dist/index.js"),
+      "utf8",
+    );
+    assert.match(datesBundle, /from "@hackert-ui\/core"/, "dates must import core as a peer");
+    assert.doesNotMatch(
+      datesBundle,
+      /@hackert-ui\/core\/ThemeContext/,
+      "dates must not bundle the theme context",
+    );
+    assert.doesNotMatch(
+      datesBundle,
+      /@hackert-ui\/form|@tanstack\/react-form/,
+      "dates must stay independent of form adapters",
+    );
     run("node", ["smoke.mjs"], fixtureDirectory);
   }
 } finally {

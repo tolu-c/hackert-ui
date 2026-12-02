@@ -9,10 +9,10 @@ A personal React component library, split into packages so a project takes only 
 | `@hackert-ui/form`  | TanStack Form components — `FormField`, `TextInput`, `SelectInput`  |
 | `@hackert-ui/hooks` | React hooks — `useDisclosure`, `useDebouncedValue`                  |
 | `@hackert-ui/utils` | Framework-agnostic helpers — `cn` (no React dependency)             |
-| `@hackert-ui/dates` | Date components — `DateInput` (placeholder, not yet implemented)    |
+| `@hackert-ui/dates` | Standalone `DatePicker`, `DatePickerInput`, `DateTimePicker`        |
 
-`apps/playground` is the showcase site. It demos every package except
-`dates`, which has nothing to show yet.
+`apps/playground` is the showcase site, including all three date controls. See
+[`@hackert-ui/dates`](packages/dates/README.md) for selection modes, markers, formats and local date-time values.
 
 ## Requirements
 

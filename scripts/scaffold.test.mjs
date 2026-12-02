@@ -23,7 +23,6 @@ beforeEach(async () => {
     await mkdir(dirname(join(root, file)), { recursive: true });
     await writeFile(join(root, file), content);
   }
-  await mkdir(join(root, "packages/dates/src"), { recursive: true });
 });
 
 afterEach(async () => {
@@ -117,9 +116,10 @@ describe("scaffold", () => {
   });
 
   it("refuses a package with no catalog section", async () => {
+    await mkdir(join(root, "packages/unlisted/src"), { recursive: true });
     await expect(
-      scaffold({ root, packageId: "dates", name: "DatePicker", description: "Picks a date." }),
-    ).rejects.toThrow(/no section for @hackert-ui\/dates in .*catalog\.ts/);
+      scaffold({ root, packageId: "unlisted", name: "FixtureWidget", description: "A fixture." }),
+    ).rejects.toThrow(/no section for @hackert-ui\/unlisted in .*catalog\.ts/);
   });
 
   it("refuses a name that is neither PascalCase nor a use-hook", async () => {

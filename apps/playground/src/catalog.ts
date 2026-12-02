@@ -152,6 +152,33 @@ export const SECTIONS = {
       },
     ],
   },
+  dates: {
+    to: "/dates",
+    label: "Dates",
+    packageName: "@hackert-ui/dates",
+    blurb: "Standalone calendars and local date-time controls, with canonical string values.",
+    items: [
+      {
+        to: "/dates/date-picker",
+        label: "DatePicker",
+        description:
+          "Pick a date, multiple dates or a range. Inclusive bounds, automatic markers and keyboard navigation share the app theme.",
+      },
+      {
+        to: "/dates/date-picker-input",
+        label: "DatePickerInput",
+        description:
+          "A read-only display field with a nonmodal calendar popup, enum-based display formats and a clear button. Values stay YYYY-MM-DD.",
+        covers: ["DateInput", "DateTimeFormats"],
+      },
+      {
+        to: "/dates/date-time-picker",
+        label: "DateTimePicker",
+        description:
+          "Choose a local date and 24-hour time, then Apply. Values stay YYYY-MM-DDTHH:mm without timezone conversion.",
+      },
+    ],
+  },
   hooks: {
     to: "/hooks",
     label: "Hooks",
@@ -194,12 +221,13 @@ export const SECTION_LIST: readonly CatalogSection[] = [
   SECTIONS.theme,
   SECTIONS.ui,
   SECTIONS.form,
+  SECTIONS.dates,
   SECTIONS.hooks,
 ];
 
 export const SITE_TITLE = "hackert-ui";
 export const SITE_DESCRIPTION =
-  "A React 19 component library split into packages: theme, UI primitives, form controls and hooks. Themeable, dark-mode ready, built for Tailwind v4.";
+  "A React 19 component library split into packages: theme, UI primitives, form controls, dates and hooks. Themeable, dark-mode ready, built for Tailwind v4.";
 
 export interface CatalogPage {
   readonly item: CatalogItem;

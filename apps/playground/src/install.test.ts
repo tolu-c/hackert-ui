@@ -25,6 +25,12 @@ describe("installCommand", () => {
     );
   });
 
+  it("includes dates and its theme peers", () => {
+    expect(installCommand("pnpm", ["dates"])).toBe(
+      "pnpm add @hackert-ui/core @hackert-ui/utils @hackert-ui/dates",
+    );
+  });
+
   it("includes peers from outside the scope", () => {
     expect(installCommand("yarn", ["form"])).toContain("@tanstack/react-form");
     expect(installCommand("yarn", ["ui"])).not.toContain("@tanstack");

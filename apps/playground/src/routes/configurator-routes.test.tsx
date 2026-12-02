@@ -21,14 +21,18 @@ async function renderAt(url: string) {
 }
 
 describe("configurator pages", () => {
-  it.each(["/ui/button", "/ui/card", "/form/form"])(
-    "render when the URL carries a numeric param no control declares: %s",
-    async (path) => {
-      await renderAt(`${path}?page=2`);
+  it.each([
+    "/ui/button",
+    "/ui/card",
+    "/form/form",
+    "/dates/date-picker",
+    "/dates/date-picker-input",
+    "/dates/date-time-picker",
+  ])("render when the URL carries a numeric param no control declares: %s", async (path) => {
+    await renderAt(`${path}?page=2`);
 
-      expect(await screen.findByText("Usage")).toBeTruthy();
-    },
-  );
+    expect(await screen.findByText("Usage")).toBeTruthy();
+  });
 
   it("does not pass undeclared params to the component", async () => {
     const { container } = await renderAt("/ui/button?utm_source=newsletter");

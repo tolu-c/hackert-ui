@@ -47,14 +47,20 @@
     "typecheck": "tsc -p tsconfig.json",
     "test": "vp test run --passWithNoTests"
   },
+  "dependencies": {
+    "@floating-ui/react-dom": "^2.1.9",
+    "dayjs": "^1.11.23"
+  },
   "devDependencies": {
     "@hackert-ui/core": "workspace:*",
     "@hackert-ui/utils": "workspace:*",
-    "react": "19.2.8"
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
   },
   "peerDependencies": {
     "@hackert-ui/core": ">=0.0.0 <1.0.0",
     "@hackert-ui/utils": ">=0.0.0 <1.0.0",
-    "react": "^19.0.0"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   }
 }

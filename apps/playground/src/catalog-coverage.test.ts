@@ -17,7 +17,6 @@ const DOCUMENTED_BY_TOPIC = new Set(["@hackert-ui/core", "@hackert-ui/utils"]);
 
 // Exports still in progress. Delete an entry once `pnpm scaffold` (or a hand-written page) covers it.
 const NO_PAGE_YET = new Set([
-  "DateInput (@hackert-ui/dates)",
   "EmptyState (@hackert-ui/ui)",
   "CopyButton (@hackert-ui/ui)",
   "Tabs (@hackert-ui/ui)",
