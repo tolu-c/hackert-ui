@@ -28,6 +28,7 @@ const CSS = `@layer theme, base, components, utilities;
   .hui-date-calendar, .hui-date-field { box-sizing: border-box; font-family: var(--hui-date-font); font-size: 14px; color: light-dark(#171717, #f5f5f5); }
   .hui-date-calendar { container-type: inline-size; width: 19rem; max-width: 100%; padding: var(--hui-date-space); border-radius: var(--hui-date-radius); background: light-dark(#fff, #171717); }
   .hui-date-calendar[data-full-width], .hui-date-field[data-full-width] { width: 100%; }
+  .hui-date-calendar[aria-busy="true"] { min-height: 20rem; }
   .hui-date-calendar[data-disabled] { opacity: .55; }
   .hui-date-header { display: flex; align-items: center; gap: .25rem; margin-bottom: .5rem; }
   .hui-date-header select { min-width: 0; flex: 1; border: 0; background: light-dark(#fff, #171717); color: inherit; padding: .4rem .15rem; font: inherit; border-radius: var(--hui-date-radius); }

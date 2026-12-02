@@ -112,6 +112,8 @@ export enum DateTimeFormats {
 
 ## Keyboard and theme
 
+During server rendering, calendars with a selected date or bounds render their seeded month. An empty, unbounded calendar reserves space until hydration can determine the client's local day. The today indicator is added on the client to avoid timezone-dependent hydration differences.
+
 Labels are English and weeks start Monday. Month and year selectors and previous/next buttons respect inclusive bounds. Arrow keys move by day/week, Home/End move within a week, PageUp/PageDown move by month, and Enter/Space select. The day grid has one roving tab stop and full-date accessible names. Today, selection, range interiors, and markers have distinct treatments.
 
 Wrap in `AppProvider` to customize primary colors, radius, spacing, and font. Components also work with the default theme. Dark mode follows the page's CSS `color-scheme`; consumer utilities can override styles in the components cascade layer.

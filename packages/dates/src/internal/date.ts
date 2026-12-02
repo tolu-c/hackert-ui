@@ -73,5 +73,6 @@ export function useSelection(props: DatePickerProps) {
 export function formatValue(value: Value, type: DatePickerType, format: DateTimeFormats): string {
   const formatDate = (date: string | null) => (date ? civil(date).format(format) : "");
   if (!Array.isArray(value)) return formatDate(value);
+  if (value.every((date) => date === null)) return "";
   return value.map(formatDate).join(type === "range" ? " – " : ", ");
 }

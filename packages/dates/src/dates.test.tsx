@@ -57,6 +57,29 @@ describe("calendar selection", () => {
     expect(onChange).toHaveBeenCalledWith("2024-02-16");
     expect(day(16).getAttribute("aria-pressed")).toBe("false");
   });
+  it.each(["default", "multiple", "range"] as const)(
+    "reveals updated controlled %s dates without resetting manual navigation on unrelated renders",
+    (type) => {
+      const onChange = vi.fn();
+      const propsFor = (date: string): DatePickerProps =>
+        type === "multiple"
+          ? { type, value: [date], onChange }
+          : type === "range"
+            ? { type, value: [date, null], onChange }
+            : { value: date, onChange };
+      const { rerender } = render(<DatePicker {...propsFor("2024-02-16")} />);
+      rerender(<DatePicker {...propsFor("2025-03-17")} />);
+      const selected = screen.getByRole("button", { name: "Monday, March 17, 2025" });
+      expect((screen.getByLabelText("Month") as HTMLSelectElement).value).toBe("2");
+      expect((screen.getByLabelText("Year") as HTMLSelectElement).value).toBe("2025");
+      expect(selected.tabIndex).toBe(0);
+      expect(selected.getAttribute("aria-pressed")).toBe("true");
+      fireEvent.click(screen.getByLabelText("Next month"));
+      rerender(<DatePicker {...propsFor("2025-03-17")} markers={[]} />);
+      expect((screen.getByLabelText("Month") as HTMLSelectElement).value).toBe("3");
+      expect(onChange).not.toHaveBeenCalled();
+    },
+  );
   it("uses the right empty value when an uncontrolled picker changes mode", () => {
     const onChange = vi.fn();
     const { rerender } = render(
@@ -223,6 +246,42 @@ describe("calendar keyboard", () => {
 });
 
 describe("picker input", () => {
+  it("reveals a new controlled date while its popup is open", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    const { rerender } = render(
+      <DatePickerInput label="Date" value="2024-02-16" onChange={onChange} />,
+    );
+    await user.click(screen.getByRole("textbox", { name: "Date" }));
+    rerender(<DatePickerInput label="Date" value="2025-03-17" onChange={onChange} />);
+    expect(screen.getByRole("dialog")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Monday, March 17, 2025" }).tabIndex).toBe(0);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+  it("shows the placeholder for an empty range initially and after clearing", async () => {
+    const user = userEvent.setup();
+    render(
+      <DatePickerInput
+        {...bounds}
+        type="range"
+        label="Dates"
+        placeholder="Pick a range"
+        clearable
+      />,
+    );
+    const input = screen.getByRole("textbox", { name: "Dates" }) as HTMLInputElement;
+    expect(input.value).toBe("");
+    expect(input.placeholder).toBe("Pick a range");
+    await user.click(input);
+    await user.click(day(16));
+    await user.click(day(20));
+    expect(input.value).toBe("February 16, 2024 – February 20, 2024");
+    await user.click(screen.getByLabelText("Clear value"));
+    expect(input.value).toBe("");
+    expect(input.placeholder).toBe("Pick a range");
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
   it("opens a named nonmodal dialog, selects, closes and restores focus", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
@@ -405,6 +464,77 @@ describe("formats", () => {
 });
 
 describe("date-time draft", () => {
+  it.each(["Hours (24-hour)", "Minutes"])(
+    "applies a valid draft on Enter in %s without submitting the surrounding form",
+    async (field) => {
+      const user = userEvent.setup();
+      const onChange = vi.fn();
+      const onSubmit = vi.fn();
+      render(
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            onSubmit();
+          }}
+        >
+          <DateTimePicker
+            label="Date"
+            name="appointment"
+            defaultValue="2024-02-16T13:05"
+            onChange={onChange}
+          />
+          <button type="submit">Save form</button>
+        </form>,
+      );
+      const input = screen.getByRole("textbox", { name: "Date" });
+      await user.click(input);
+      fireEvent.change(screen.getByLabelText("Hours (24-hour)"), { target: { value: "14" } });
+      fireEvent.change(screen.getByLabelText("Minutes"), { target: { value: "30" } });
+      screen.getByLabelText(field).focus();
+      await user.keyboard("{Enter}");
+      expect(onSubmit).not.toHaveBeenCalled();
+      expect(onChange).toHaveBeenCalledWith("2024-02-16T14:30");
+      expect(screen.queryByRole("dialog")).toBeNull();
+      expect(document.activeElement).toBe(input);
+      expect(document.querySelector('input[name="appointment"]')?.getAttribute("value")).toBe(
+        "2024-02-16T14:30",
+      );
+    },
+  );
+  it.each(["", "15"])(
+    "prevents Enter submission without applying an incomplete or out-of-bounds draft (hours=%s)",
+    async (hours) => {
+      const user = userEvent.setup();
+      const onChange = vi.fn();
+      const onSubmit = vi.fn();
+      render(
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            onSubmit();
+          }}
+        >
+          <DateTimePicker
+            label="Date"
+            defaultValue="2024-02-16T13:05"
+            minDate="2024-02-16T13:00"
+            maxDate="2024-02-16T14:00"
+            onChange={onChange}
+          />
+          <button type="submit">Save form</button>
+        </form>,
+      );
+      await user.click(screen.getByRole("textbox", { name: "Date" }));
+      const field = screen.getByLabelText("Hours (24-hour)");
+      fireEvent.change(field, { target: { value: hours } });
+      field.focus();
+      await user.keyboard("{Enter}");
+      expect(onSubmit).not.toHaveBeenCalled();
+      expect(onChange).not.toHaveBeenCalled();
+      expect(screen.getByRole("dialog")).toBeTruthy();
+    },
+  );
+
   it("requires a date, defaults time to midnight and only commits on Apply", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { DateTimeFormats, type DateTimePickerProps } from "../types";
 import { Calendar } from "../internal/Calendar";
 import { DateField } from "../internal/DateField";
@@ -19,6 +19,17 @@ export function DateTimePicker(props: DateTimePickerProps) {
   function change(next: string | null) {
     if (props.value === undefined) setInternal(next);
     props.onChange?.(next);
+  }
+  function apply() {
+    if (!canApply) return;
+    change(draft);
+    setOpened(false);
+  }
+  function onTimeKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    event.stopPropagation();
+    apply();
   }
   return (
     <DateField
@@ -55,6 +66,7 @@ export function DateTimePicker(props: DateTimePickerProps) {
             max={23}
             step={1}
             value={hours}
+            onKeyDown={onTimeKeyDown}
             onChange={(event) => setHours(event.target.value)}
           />
         </label>
@@ -68,20 +80,12 @@ export function DateTimePicker(props: DateTimePickerProps) {
             max={59}
             step={1}
             value={minutes}
+            onKeyDown={onTimeKeyDown}
             onChange={(event) => setMinutes(event.target.value)}
           />
         </label>
       </div>
-      <button
-        type="button"
-        className="hui-date-apply"
-        disabled={!canApply}
-        onClick={() => {
-          if (!canApply) return;
-          change(draft);
-          setOpened(false);
-        }}
-      >
+      <button type="button" className="hui-date-apply" disabled={!canApply} onClick={apply}>
         Apply
       </button>
     </DateField>
