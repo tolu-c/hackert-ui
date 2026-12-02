@@ -10,10 +10,15 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DatesRouteRouteImport } from './routes/dates/route'
 import { Route as FormRouteRouteImport } from './routes/form/route'
 import { Route as HooksRouteRouteImport } from './routes/hooks/route'
 import { Route as ThemeRouteRouteImport } from './routes/theme/route'
 import { Route as UiRouteRouteImport } from './routes/ui/route'
+import { Route as DatesIndexRouteImport } from './routes/dates/index'
+import { Route as DatesDatePickerRouteImport } from './routes/dates/date-picker'
+import { Route as DatesDatePickerInputRouteImport } from './routes/dates/date-picker-input'
+import { Route as DatesDateTimePickerRouteImport } from './routes/dates/date-time-picker'
 import { Route as FormIndexRouteImport } from './routes/form/index'
 import { Route as FormFormRouteImport } from './routes/form/form'
 import { Route as FormNumberInputRouteImport } from './routes/form/number-input'
@@ -45,6 +50,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DatesRouteRoute = DatesRouteRouteImport.update({
+  id: '/dates',
+  path: '/dates',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FormRouteRoute = FormRouteRouteImport.update({
   id: '/form',
   path: '/form',
@@ -64,6 +74,26 @@ const UiRouteRoute = UiRouteRouteImport.update({
   id: '/ui',
   path: '/ui',
   getParentRoute: () => rootRouteImport,
+} as any)
+const DatesIndexRoute = DatesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DatesRouteRoute,
+} as any)
+const DatesDatePickerRoute = DatesDatePickerRouteImport.update({
+  id: '/date-picker',
+  path: '/date-picker',
+  getParentRoute: () => DatesRouteRoute,
+} as any)
+const DatesDatePickerInputRoute = DatesDatePickerInputRouteImport.update({
+  id: '/date-picker-input',
+  path: '/date-picker-input',
+  getParentRoute: () => DatesRouteRoute,
+} as any)
+const DatesDateTimePickerRoute = DatesDateTimePickerRouteImport.update({
+  id: '/date-time-picker',
+  path: '/date-time-picker',
+  getParentRoute: () => DatesRouteRoute,
 } as any)
 const FormIndexRoute = FormIndexRouteImport.update({
   id: '/',
@@ -193,10 +223,14 @@ const UiSkeletonRoute = UiSkeletonRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dates': typeof DatesRouteRouteWithChildren
   '/form': typeof FormRouteRouteWithChildren
   '/hooks': typeof HooksRouteRouteWithChildren
   '/theme': typeof ThemeRouteRouteWithChildren
   '/ui': typeof UiRouteRouteWithChildren
+  '/dates/date-picker': typeof DatesDatePickerRoute
+  '/dates/date-picker-input': typeof DatesDatePickerInputRoute
+  '/dates/date-time-picker': typeof DatesDateTimePickerRoute
   '/form/form': typeof FormFormRoute
   '/form/number-input': typeof FormNumberInputRoute
   '/form/phone-input': typeof FormPhoneInputRoute
@@ -218,6 +252,7 @@ export interface FileRoutesByFullPath {
   '/ui/modal': typeof UiModalRoute
   '/ui/notification': typeof UiNotificationRoute
   '/ui/skeleton': typeof UiSkeletonRoute
+  '/dates/': typeof DatesIndexRoute
   '/form/': typeof FormIndexRoute
   '/hooks/': typeof HooksIndexRoute
   '/theme/': typeof ThemeIndexRoute
@@ -225,6 +260,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dates/date-picker': typeof DatesDatePickerRoute
+  '/dates/date-picker-input': typeof DatesDatePickerInputRoute
+  '/dates/date-time-picker': typeof DatesDateTimePickerRoute
   '/form/form': typeof FormFormRoute
   '/form/number-input': typeof FormNumberInputRoute
   '/form/phone-input': typeof FormPhoneInputRoute
@@ -246,6 +284,7 @@ export interface FileRoutesByTo {
   '/ui/modal': typeof UiModalRoute
   '/ui/notification': typeof UiNotificationRoute
   '/ui/skeleton': typeof UiSkeletonRoute
+  '/dates': typeof DatesIndexRoute
   '/form': typeof FormIndexRoute
   '/hooks': typeof HooksIndexRoute
   '/theme': typeof ThemeIndexRoute
@@ -254,10 +293,14 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dates': typeof DatesRouteRouteWithChildren
   '/form': typeof FormRouteRouteWithChildren
   '/hooks': typeof HooksRouteRouteWithChildren
   '/theme': typeof ThemeRouteRouteWithChildren
   '/ui': typeof UiRouteRouteWithChildren
+  '/dates/date-picker': typeof DatesDatePickerRoute
+  '/dates/date-picker-input': typeof DatesDatePickerInputRoute
+  '/dates/date-time-picker': typeof DatesDateTimePickerRoute
   '/form/form': typeof FormFormRoute
   '/form/number-input': typeof FormNumberInputRoute
   '/form/phone-input': typeof FormPhoneInputRoute
@@ -279,6 +322,7 @@ export interface FileRoutesById {
   '/ui/modal': typeof UiModalRoute
   '/ui/notification': typeof UiNotificationRoute
   '/ui/skeleton': typeof UiSkeletonRoute
+  '/dates/': typeof DatesIndexRoute
   '/form/': typeof FormIndexRoute
   '/hooks/': typeof HooksIndexRoute
   '/theme/': typeof ThemeIndexRoute
@@ -288,10 +332,14 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/dates'
     | '/form'
     | '/hooks'
     | '/theme'
     | '/ui'
+    | '/dates/date-picker'
+    | '/dates/date-picker-input'
+    | '/dates/date-time-picker'
     | '/form/form'
     | '/form/number-input'
     | '/form/phone-input'
@@ -313,6 +361,7 @@ export interface FileRouteTypes {
     | '/ui/modal'
     | '/ui/notification'
     | '/ui/skeleton'
+    | '/dates/'
     | '/form/'
     | '/hooks/'
     | '/theme/'
@@ -320,6 +369,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/dates/date-picker'
+    | '/dates/date-picker-input'
+    | '/dates/date-time-picker'
     | '/form/form'
     | '/form/number-input'
     | '/form/phone-input'
@@ -341,6 +393,7 @@ export interface FileRouteTypes {
     | '/ui/modal'
     | '/ui/notification'
     | '/ui/skeleton'
+    | '/dates'
     | '/form'
     | '/hooks'
     | '/theme'
@@ -348,10 +401,14 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/dates'
     | '/form'
     | '/hooks'
     | '/theme'
     | '/ui'
+    | '/dates/date-picker'
+    | '/dates/date-picker-input'
+    | '/dates/date-time-picker'
     | '/form/form'
     | '/form/number-input'
     | '/form/phone-input'
@@ -373,6 +430,7 @@ export interface FileRouteTypes {
     | '/ui/modal'
     | '/ui/notification'
     | '/ui/skeleton'
+    | '/dates/'
     | '/form/'
     | '/hooks/'
     | '/theme/'
@@ -381,6 +439,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DatesRouteRoute: typeof DatesRouteRouteWithChildren
   FormRouteRoute: typeof FormRouteRouteWithChildren
   HooksRouteRoute: typeof HooksRouteRouteWithChildren
   ThemeRouteRoute: typeof ThemeRouteRouteWithChildren
@@ -394,6 +453,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dates': {
+      id: '/dates'
+      path: '/dates'
+      fullPath: '/dates'
+      preLoaderRoute: typeof DatesRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/form': {
@@ -423,6 +489,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/ui'
       preLoaderRoute: typeof UiRouteRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/dates/': {
+      id: '/dates/'
+      path: '/'
+      fullPath: '/dates/'
+      preLoaderRoute: typeof DatesIndexRouteImport
+      parentRoute: typeof DatesRouteRoute
+    }
+    '/dates/date-picker': {
+      id: '/dates/date-picker'
+      path: '/date-picker'
+      fullPath: '/dates/date-picker'
+      preLoaderRoute: typeof DatesDatePickerRouteImport
+      parentRoute: typeof DatesRouteRoute
+    }
+    '/dates/date-picker-input': {
+      id: '/dates/date-picker-input'
+      path: '/date-picker-input'
+      fullPath: '/dates/date-picker-input'
+      preLoaderRoute: typeof DatesDatePickerInputRouteImport
+      parentRoute: typeof DatesRouteRoute
+    }
+    '/dates/date-time-picker': {
+      id: '/dates/date-time-picker'
+      path: '/date-time-picker'
+      fullPath: '/dates/date-time-picker'
+      preLoaderRoute: typeof DatesDateTimePickerRouteImport
+      parentRoute: typeof DatesRouteRoute
     }
     '/form/': {
       id: '/form/'
@@ -602,6 +696,24 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface DatesRouteRouteChildren {
+  DatesDatePickerRoute: typeof DatesDatePickerRoute
+  DatesDatePickerInputRoute: typeof DatesDatePickerInputRoute
+  DatesDateTimePickerRoute: typeof DatesDateTimePickerRoute
+  DatesIndexRoute: typeof DatesIndexRoute
+}
+
+const DatesRouteRouteChildren: DatesRouteRouteChildren = {
+  DatesDatePickerRoute: DatesDatePickerRoute,
+  DatesDatePickerInputRoute: DatesDatePickerInputRoute,
+  DatesDateTimePickerRoute: DatesDateTimePickerRoute,
+  DatesIndexRoute: DatesIndexRoute,
+}
+
+const DatesRouteRouteWithChildren = DatesRouteRoute._addFileChildren(
+  DatesRouteRouteChildren,
+)
+
 interface FormRouteRouteChildren {
   FormFormRoute: typeof FormFormRoute
   FormNumberInputRoute: typeof FormNumberInputRoute
@@ -693,6 +805,7 @@ const UiRouteRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DatesRouteRoute: DatesRouteRouteWithChildren,
   FormRouteRoute: FormRouteRouteWithChildren,
   HooksRouteRoute: HooksRouteRouteWithChildren,
   ThemeRouteRoute: ThemeRouteRouteWithChildren,
