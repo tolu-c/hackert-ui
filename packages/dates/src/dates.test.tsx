@@ -1,14 +1,17 @@
 // @vitest-environment jsdom
 
 import { AppProvider } from "@hackert-ui/core";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { DatePicker, DatePickerInput, DateTimeFormats, DateTimePicker } from "./index";
 import type { DatePickerProps, DateRange } from "./index";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
 const bounds = { minDate: "2024-02-01", maxDate: "2024-02-29" };
 const day = (number: number) =>
   screen.getByRole("button", { name: new RegExp(`February ${number}, 2024$`) });
@@ -246,6 +249,26 @@ describe("calendar keyboard", () => {
 });
 
 describe("picker input", () => {
+  it.each(["Month", "Year"])(
+    "does not steal focus from %s when popup autofocus runs late",
+    async (name) => {
+      const user = userEvent.setup();
+      const frames: FrameRequestCallback[] = [];
+      vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
+        frames.push(callback);
+        return frames.length;
+      });
+      render(<DatePickerInput {...bounds} label="Date" />);
+      await user.click(screen.getByRole("textbox", { name: "Date" }));
+      const control = screen.getByLabelText(name);
+      control.focus();
+      expect(frames).not.toHaveLength(0);
+      act(() => frames.forEach((callback) => callback(0)));
+      expect(document.activeElement).toBe(control);
+      expect(screen.getByRole("dialog")).toBeTruthy();
+    },
+  );
+
   it("reveals a new controlled date while its popup is open", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
@@ -470,6 +493,11 @@ describe("date-time draft", () => {
       const user = userEvent.setup();
       const onChange = vi.fn();
       const onSubmit = vi.fn();
+      const frames: FrameRequestCallback[] = [];
+      vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
+        frames.push(callback);
+        return frames.length;
+      });
       render(
         <form
           onSubmit={(event) => {
@@ -490,7 +518,11 @@ describe("date-time draft", () => {
       await user.click(input);
       fireEvent.change(screen.getByLabelText("Hours (24-hour)"), { target: { value: "14" } });
       fireEvent.change(screen.getByLabelText("Minutes"), { target: { value: "30" } });
-      screen.getByLabelText(field).focus();
+      const timeField = screen.getByLabelText(field);
+      timeField.focus();
+      expect(frames).not.toHaveLength(0);
+      act(() => frames.forEach((callback) => callback(0)));
+      expect(document.activeElement).toBe(timeField);
       await user.keyboard("{Enter}");
       expect(onSubmit).not.toHaveBeenCalled();
       expect(onChange).toHaveBeenCalledWith("2024-02-16T14:30");
@@ -507,6 +539,11 @@ describe("date-time draft", () => {
       const user = userEvent.setup();
       const onChange = vi.fn();
       const onSubmit = vi.fn();
+      const frames: FrameRequestCallback[] = [];
+      vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
+        frames.push(callback);
+        return frames.length;
+      });
       render(
         <form
           onSubmit={(event) => {
@@ -528,6 +565,9 @@ describe("date-time draft", () => {
       const field = screen.getByLabelText("Hours (24-hour)");
       fireEvent.change(field, { target: { value: hours } });
       field.focus();
+      expect(frames).not.toHaveLength(0);
+      act(() => frames.forEach((callback) => callback(0)));
+      expect(document.activeElement).toBe(field);
       await user.keyboard("{Enter}");
       expect(onSubmit).not.toHaveBeenCalled();
       expect(onChange).not.toHaveBeenCalled();

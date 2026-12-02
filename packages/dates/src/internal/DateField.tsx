@@ -76,9 +76,11 @@ export function DateField({
     if (!open) return;
     const root = rootRef.current;
     const doc = root?.ownerDocument;
-    const frame = requestAnimationFrame(() =>
-      popupRef.current?.querySelector<HTMLElement>('[data-date][tabindex="0"]')?.focus(),
-    );
+    const frame = requestAnimationFrame(() => {
+      // Do not override a control the user focused before this frame ran.
+      if (doc?.activeElement !== inputRef.current) return;
+      popupRef.current?.querySelector<HTMLElement>('[data-date][tabindex="0"]')?.focus();
+    });
     const contains = (target: EventTarget | null) =>
       target instanceof Node && !!root?.contains(target);
     const onPointerDown = (event: PointerEvent) => {
