@@ -94,6 +94,8 @@ tsdown, Oxlint and Oxfmt:
 - `vp dev` / `vp build` run the playground.
 
 A pre-commit hook in `.vite-hooks/` runs `vp check --fix` on staged files.
+A pre-push hook runs `vp run test` from the repository root, covering all
+packages, the playground, and repository scripts. Any test failure blocks the push.
 
 Formatting is configured in the root `vite.config.ts`. Generated files
 (`routeTree.gen.ts`) and `AGENTS.md` are excluded from it.
