@@ -1,5 +1,7 @@
 # @hackert-ui/form
 
+## 0.3.0
+
 ## 0.2.1
 
 First release of these changes. The `v0.2.0` release published nothing: npm

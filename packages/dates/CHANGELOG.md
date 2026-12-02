@@ -1,5 +1,11 @@
 # @hackert-ui/dates
 
+## 0.3.0
+
+### Minor Changes
+
+- 5624d88: Implement standalone DatePicker, DatePickerInput and DateTimePicker with typed single/multiple/range selection, automatic markers, accessible keyboard navigation, inclusive bounds, enum-based display formats and themed popup controls. Preserve DateInput as a deprecated alias of DatePickerInput.
+
 ## 0.2.1
 
 First release of these changes. The `v0.2.0` release published nothing: npm
